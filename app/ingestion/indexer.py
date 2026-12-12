@@ -7,6 +7,8 @@ def index_student_documents(student_id: str):
     documents = load_student_documents(student_id)
     chunks = split_documents(documents)
     chunks = chunks[: len(chunks) // 2]
+    # for chunk in chunks:
+    #     print("source: ", chunk.metadata["source"])
     if not chunks:
         raise ValueError("No document chunks found to index.")
 
