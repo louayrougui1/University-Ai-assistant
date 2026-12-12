@@ -1,5 +1,9 @@
-from app.ingestion.indexer import index_student_documents
+from app.rag.ragChain import get_student_rag_chain
 
-count = index_student_documents("student_001")
+rag_chain = get_student_rag_chain("student_001")
 
-print(f"Successfully indexed {count} chunks!")
+question = "Tell me about message brokers"
+
+answer = rag_chain.invoke(question)
+
+print(answer)
