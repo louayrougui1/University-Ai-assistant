@@ -45,7 +45,10 @@ from app.rag.retriever import get_student_retriever
 
 def format_docs(docs):
     return "\n\n".join(
-        f"Source: {doc.metadata.get('source')}\n{doc.page_content}" for doc in docs
+        f"Source: {doc.metadata.get('source')}\n"
+        f"Page: {doc.metadata.get('page', 'Not available')}\n"
+        f"Content: {doc.page_content}"
+        for doc in docs
     )
 
 
