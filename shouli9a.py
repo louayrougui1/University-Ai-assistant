@@ -15,39 +15,52 @@
 # print("\nSOURCES:")
 # for doc in result["source_documents"]:
 #     print(doc.metadata.get("source"))
+# from app.tools.document_tools import get_student_document_tools
 from app.agent.agent import get_student_agent
 
 agent = get_student_agent("student_001")
 
+config = {"configurable": {"thread_id": "test_conversation_001"}}
+
+# First message
 result = agent.invoke(
     {
         "messages": [
-            {"role": "user", "content": "Explain message brokers from my course notes."}
+            {
+                "role": "user",
+                "content": "Explain message brokers. brieflyyy in one sentence",
+            }
         ]
-    }
+    },
+    config=config,
 )
 
-for message in result["messages"]:
+print("FIRST RESPONSE:")
+print(result["messages"][-1].content)
 
-    print("\nMessage type:", type(message).__name__)
 
-    # Did the AI request a tool?
-    if getattr(message, "tool_calls", None):
-        print("TOOL CALLED:")
-        for tool_call in message.tool_calls:
-            print("Tool name:", tool_call["name"])
-            print("Arguments:", tool_call["args"])
+# Second message, same conversation
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "Give me a RabbitMQ example."}]},
+    config=config,
+)
 
-    # Is this a tool's response?
-    if getattr(message, "name", None):
-        print("TOOL RESULT FROM:", message.name)
-        print("Result: \n", message.content)
+print("\nSECOND RESPONSE:")
+print(result["messages"][-1].content)
+result = agent.invoke(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "did you answer using the context returned with rag ?",
+            }
+        ]
+    },
+    config=config,
+)
 
-print("======================================================================")
-
-print(result["messages"][-1].content[0]["text"])
-# from app.tools.document_tools import get_student_document_tools
-
+print("\nSECOND RESPONSE:")
+print(result["messages"][-1].content)
 # tools = get_student_document_tools("student_001")
 
 # search_tool = tools[0]
