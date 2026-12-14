@@ -1,11 +1,9 @@
-from app.services.chatService import start_conversation
+from sqlalchemy import text
 
-result = start_conversation(
-    student_id="student_001",
-    first_message="Explain message brokers and give me a RabbitMQ example.",
-)
+from app.database.connection import engine
 
-print("TITLE:", result["conversation"]["title"])
-print("CONVERSATION ID:", result["conversation"]["id"])
-print("\nANSWER:")
-print(result["answer"])
+with engine.connect() as connection:
+    result = connection.execute(text("SELECT 1"))
+
+    print("Database connection successful!")
+    print("Result:", result.scalar())
