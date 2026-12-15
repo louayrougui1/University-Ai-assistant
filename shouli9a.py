@@ -1,24 +1,15 @@
-from app.services.student_service import get_or_create_student
 from app.agent.agent import get_student_agent
-from app.services.chat_service import start_conversation, continue_conversation
+from app.services.student_service import get_or_create_student
+from app.services.conversation_service import get_student_conversations
+from app.cli.chat import show_chat
+from app.cli.dashboard import show_dashboard
 
-# 1. Get the student
 student = get_or_create_student("student_001")
-
-# 2. Create the agent
 agent = get_student_agent(student.id)
 
-# 3. Start a new conversation
-first_result = start_conversation(agent, student.id, "Explain database normalization.")
+conversations = show_dashboard(student.id)
 
-conversation = first_result["conversation"]
 
-print("\nConversation title:", conversation.title)
-print("\nAssistant:", first_result["answer"])
+choice = int(input("\nChoose a conversation: "))
 
-# 4. Continue the same conversation
-second_result = continue_conversation(
-    agent, student.id, conversation.id, "Can you give me an example?"
-)
-
-print("\nAssistant:", second_result["answer"])
+show_chat(agent, student.id, conversations[choice - 1].id)

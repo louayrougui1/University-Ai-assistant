@@ -7,7 +7,7 @@ from app.services.chat_service import (
 )
 from app.services.message_service import get_conversation_messages
 
-student = get_or_create_student("student_001")
+student = get_or_create_student("student_003")
 
 # First agent instance (fresh InMemorySaver)
 agent = get_student_agent(student.id)

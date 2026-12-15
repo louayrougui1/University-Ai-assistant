@@ -64,6 +64,7 @@ def continue_conversation(
     # Restore PostgreSQL history only if the checkpointer is empty.
     if not state.values.get("messages"):
         agent.update_state(config, {"messages": history})
+    return config
 
 
 def send_message(agent, student_id, conversation_id, message):
