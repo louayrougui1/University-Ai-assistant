@@ -38,7 +38,7 @@ def main():
 
             # 3. Create a new conversation
             if choice == "0":
-                first_message = input("\nYou: ").strip()
+                first_message = input("\nType your first message: ").strip()
 
                 if first_message == "/exit":
                     return
@@ -53,7 +53,7 @@ def main():
 
                 conversation = result["conversation"]
 
-                show_chat(agent, student.id, conversation.id)
+                show_chat(agent, student.id, conversation.id, showHistory=False)
 
             # 4. Open an existing conversation
             elif choice.isdigit():
