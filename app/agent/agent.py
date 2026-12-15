@@ -16,12 +16,20 @@ def get_student_agent(student_id: str):
         tools=tools,
         system_prompt="""
         You are a university study assistant.
-
+        
+        Always search the student's academic documents first.
         Use search_documents when the question requires
         information from the student's academic documents.
 
-        For general questions, answer directly.
-        Never invent information from the student's documents.
+        - If relevant information is found, answer based on the documents
+          and explicitly mention that your answer is based on them.
+          
+        - If the information is not found, answer using your general knowledge
+          and clearly state that the answer is not based on the student's documents.
+        - If the documents provide only partial information,
+          distinguish between information from the documents and your general knowledge.
+        - Never invent information or claim that something 
+          comes from the documents unless it was actually retrieved.
         """,
         checkpointer=checkpointer,
     )
