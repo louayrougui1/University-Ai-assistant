@@ -3,19 +3,30 @@ from app.services.student_service import get_or_create_student
 from app.services.chat_service import start_conversation
 from app.cli.dashboard import show_dashboard
 from app.cli.chat import show_chat
+from app.cli.theme import (
+    ACCENT_STYLE,
+    ERROR_STYLE,
+    HINT_STYLE,
+    INFO_STYLE,
+    header,
+    prompt,
+    style,
+)
 
 
 def main():
+    print(header("UNIVERSITY AI ASSISTANT"))
+    print(style("Type /exit at any time to quit.", *HINT_STYLE))
 
     while True:
         # 1. Student selection
-        student_id = input("\nEnter student ID: ").strip()
+        student_id = input(prompt("\nEnter student ID: ", *ACCENT_STYLE)).strip()
 
         if student_id == "/exit":
             break
 
         if student_id == "/back":
-            print("You are already at student selection.")
+            print(style("You are already at student selection.", *INFO_STYLE))
             continue
 
         if not student_id:
@@ -28,7 +39,7 @@ def main():
         while True:
             conversations = show_dashboard(student.id)
 
-            choice = input("\nYour choice: ").strip()
+            choice = input(prompt("\nYour choice: ", *ACCENT_STYLE)).strip()
 
             if choice == "/exit":
                 return
@@ -38,7 +49,9 @@ def main():
 
             # 3. Create a new conversation
             if choice == "0":
-                first_message = input("\nType your first message: ").strip()
+                first_message = input(
+                    prompt("\nType your first message: ", *ACCENT_STYLE)
+                ).strip()
 
                 if first_message == "/exit":
                     return
@@ -64,10 +77,10 @@ def main():
 
                     show_chat(agent, student.id, conversation.id)
                 else:
-                    print("Invalid selection.")
+                    print(style("Invalid selection.", *ERROR_STYLE))
 
             else:
-                print("Invalid selection.")
+                print(style("Invalid selection.", *ERROR_STYLE))
 
 
 if __name__ == "__main__":

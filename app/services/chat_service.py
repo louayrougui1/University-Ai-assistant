@@ -2,16 +2,15 @@ from app.services.title_service import generate_conversation_title
 from app.services.conversation_service import create_conversation
 from langchain.messages import HumanMessage, AIMessage
 from app.services.message_service import create_message, get_conversation_messages
+from app.cli.theme import ASSISTANT_STYLE, USER_STYLE, header, style
 
 
 def start_conversation(agent, student_id: str, first_message: str):
     # 1. Generate a title
     title = generate_conversation_title(first_message)
-    print("\n" + "=" * 40)
-    print("                 " + title.upper())
-    print("=" * 40)
+    print(header(title.upper()))
 
-    print("You: " + first_message)
+    print(style("You: ", *USER_STYLE) + first_message)
     # 2. Create the conversation in PostgreSQL
     conversation = create_conversation(student_id, title)
     conversation_id = conversation.id
@@ -83,7 +82,7 @@ def stream_agent_response(agent, message: str, config: dict):
     answer = []
     thinking = True
 
-    print("Assistant: Thinking...", end="", flush=True)
+    print(style("Assistant: Thinking...", *ASSISTANT_STYLE), end="", flush=True)
 
     for message_chunk, metadata in agent.stream(
         {"messages": [HumanMessage(content=message)]},
@@ -97,9 +96,8 @@ def stream_agent_response(agent, message: str, config: dict):
 
         if text:
             if thinking:
-                # print("\r" + " " * 20 + "\r", end="", flush=True)
-                # print("Assistant: ", end="", flush=True) #v1
-                print("\033[10D\033[K", end="", flush=True)  # v2
+                print("\r\033[K", end="", flush=True)
+                print(style("Assistant: ", *ASSISTANT_STYLE), end="", flush=True)
                 thinking = False
 
             print(text, end="", flush=True)

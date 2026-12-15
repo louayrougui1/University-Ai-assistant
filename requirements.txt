@@ -1,0 +1,11 @@
+langchain
+langchain-google-genai
+langchain-chroma
+langchain-community
+langchain-text-splitters
+chromadb
+sqlalchemy
+psycopg[binary]
+pypdf
+docx2txt
+python-dotenv

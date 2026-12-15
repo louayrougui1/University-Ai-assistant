@@ -1,6 +1,15 @@
 from app.services.message_service import get_latest_messages
 from app.services.chat_service import continue_conversation, send_message
 from app.services.conversation_service import get_student_conversation
+from app.cli.theme import (
+    ASSISTANT_STYLE,
+    HINT_STYLE,
+    INFO_STYLE,
+    USER_STYLE,
+    header,
+    prompt,
+    style,
+)
 
 
 def show_chat(agent, student_id: str, conversation_id, showHistory=True):
@@ -8,25 +17,23 @@ def show_chat(agent, student_id: str, conversation_id, showHistory=True):
     config = continue_conversation(agent, student_id, conversation_id)
     conversation = get_student_conversation(student_id, conversation_id)
     if config is None:
-        print("Conversation not found.")
+        print(style("Conversation not found.", *INFO_STYLE))
         return
     if showHistory:
-        print("\n" + "=" * 40)
-        print("                 " + conversation.title.upper())
-        print("=" * 40)
+        print(header(conversation.title.upper()))
         # Display the latest four messages
         messages = get_latest_messages(student_id, conversation_id)
 
         for message in messages:
             if message.role == "user":
-                print(f"\nYou: {message.content}")
+                print("\n" + style("You: ", *USER_STYLE) + message.content)
             else:
-                print(f"\nAssistant: {message.content}")
+                print("\n" + style("Assistant: ", *ASSISTANT_STYLE) + message.content)
 
-    print("\nType /back to return or /exit to quit.")
+    print("\n" + style("Type /back to return or /exit to quit.", *HINT_STYLE))
 
     while True:
-        user_input = input("\nYou: ").strip()
+        user_input = input(prompt("\nYou: ", *USER_STYLE)).strip()
 
         if not user_input:
             continue
