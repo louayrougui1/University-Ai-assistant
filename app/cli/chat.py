@@ -3,8 +3,8 @@ from app.services.chat_service import continue_conversation, send_message
 from app.services.conversation_service import get_student_conversation
 from app.cli.theme import (
     ASSISTANT_STYLE,
+    ERROR_STYLE,
     HINT_STYLE,
-    INFO_STYLE,
     USER_STYLE,
     header,
     prompt,
@@ -17,7 +17,7 @@ def show_chat(agent, student_id: str, conversation_id, showHistory=True):
     config = continue_conversation(agent, student_id, conversation_id)
     conversation = get_student_conversation(student_id, conversation_id)
     if config is None:
-        print(style("Conversation not found.", *INFO_STYLE))
+        print(style("Conversation not found.", *ERROR_STYLE))
         return
     if showHistory:
         print(header(conversation.title.upper()))

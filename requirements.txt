@@ -9,3 +9,4 @@ psycopg[binary]
 pypdf
 docx2txt
 python-dotenv
+tenacity

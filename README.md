@@ -119,7 +119,7 @@ Example: `data/students/student_001/lecture1.pdf`.
 ### 5. Index the documents
 
 Documents must be indexed into the vector store before the assistant can search them.
-Select the **reindex** option from the main menu (not shown in the menu yet — it will be added).
+Select the **reindex** option from the main menu.
 
 > **Important:** if you add new files to a student's dedicated folder in `data/students/<student_id>/`,
 > you must run the reindex option shown in the menu again so the new material becomes searchable.
@@ -147,12 +147,5 @@ python -m app.main
 | `GOOGLE_API_KEY` | Google AI Studio API key used for the chat model, embeddings, and title generation |
 | `DATABASE_URL` | PostgreSQL connection URL used by SQLAlchemy |
 
-## Testing
-
-`tests/test_chat_workflow.py` is a manual end-to-end script that starts a conversation, sends messages, simulates reopening the app with a fresh agent, and verifies history restoration from PostgreSQL:
-
-```bash
-python -m tests.test_chat_workflow
-```
 
 It requires a working `.env`, database tables created, and network access to the Gemini API.

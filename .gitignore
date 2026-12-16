@@ -8,7 +8,7 @@ __pycache__/
 # Virtual environments
 .venv/
 venv/
-
+shouli9a.py
 # ChromaDB
 chroma_db/
 

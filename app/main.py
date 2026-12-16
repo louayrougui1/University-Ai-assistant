@@ -1,8 +1,15 @@
+# import logging
+import warnings
+
+warnings.filterwarnings("ignore")
+# logging.disable(logging.WARNING)
+
 from app.agent.agent import get_student_agent
 from app.services.student_service import get_or_create_student
 from app.services.chat_service import start_conversation
 from app.cli.dashboard import show_dashboard
 from app.cli.chat import show_chat
+from app.ingestion.indexer import index_student_documents
 from app.cli.theme import (
     ACCENT_STYLE,
     ERROR_STYLE,
@@ -32,13 +39,16 @@ def main():
         if not student_id:
             continue
 
-        student = get_or_create_student(student_id)
+        try:
+            student = get_or_create_student(student_id)
+        except Exception as error:
+            print(style(f"\nDatabase error: {error}", *ERROR_STYLE))
+            continue
         agent = get_student_agent(student.id)
 
         # 2. Student dashboard
         while True:
             conversations = show_dashboard(student.id)
-
             choice = input(prompt("\nYour choice: ", *ACCENT_STYLE)).strip()
 
             if choice == "/exit":
@@ -46,11 +56,19 @@ def main():
 
             if choice == "/back":
                 break
+            if choice == "/index":
+                try:
+                    count = index_student_documents(student.id)
+                except Exception as error:
+                    print(style(f"\nIndexing failed: {error}", *ERROR_STYLE))
+                continue
 
             # 3. Create a new conversation
             if choice == "0":
+                print(style("/back to cancel | /exit to quit", *HINT_STYLE))
+
                 first_message = input(
-                    prompt("\nType your first message: ", *ACCENT_STYLE)
+                    prompt("\nType your first message : ", *ACCENT_STYLE)
                 ).strip()
 
                 if first_message == "/exit":

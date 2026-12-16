@@ -31,7 +31,6 @@ def get_loader(file_path: Path):
 
 def load_student_documents(student_id: str):
     student_dir = Path("data/students") / student_id
-    print(student_dir)
     if not student_dir.exists():
         raise FileNotFoundError(f"No documents folder found for {student_id}")
 
