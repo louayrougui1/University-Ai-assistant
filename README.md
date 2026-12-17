@@ -1,4 +1,4 @@
-# University AI Assistant
+# University AI Assistant test
 
 A terminal-based AI study assistant for university students. Each student has their own
 document library and conversation history, and the assistant answers questions using
