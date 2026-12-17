@@ -1,5 +1,7 @@
 # University AI Assistant test33
 
+# University AI Assistant test22
+
 A terminal-based AI study assistant for university students. Each student has their own
 document library and conversation history, and the assistant answers questions using
 retrieval-augmented generation (RAG) over the student's own academic documents.
