@@ -1,4 +1,4 @@
-# University AI Assistant test
+# University AI Assistant test33
 
 A terminal-based AI study assistant for university students. Each student has their own
 document library and conversation history, and the assistant answers questions using
@@ -15,14 +15,14 @@ retrieval-augmented generation (RAG) over the student's own academic documents.
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Language | Python |
-| Agent / orchestration | LangChain (`create_agent`), LangGraph in-memory checkpointer |
-| LLM & embeddings | Google Gemini (`gemini-3.5-flash-lite`, `gemini-embedding-001`) via `langchain-google-genai` |
-| Vector store | ChromaDB (`langchain-chroma`), persisted in `./chroma_db` |
-| Relational database | PostgreSQL via SQLAlchemy |
-| Document loading | `PyPDFLoader`, `Docx2txtLoader`, `TextLoader`, recursive character splitting |
+| Layer                 | Technology                                                                                   |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| Language              | Python                                                                                       |
+| Agent / orchestration | LangChain (`create_agent`), LangGraph in-memory checkpointer                                 |
+| LLM & embeddings      | Google Gemini (`gemini-3.5-flash-lite`, `gemini-embedding-001`) via `langchain-google-genai` |
+| Vector store          | ChromaDB (`langchain-chroma`), persisted in `./chroma_db`                                    |
+| Relational database   | PostgreSQL via SQLAlchemy                                                                    |
+| Document loading      | `PyPDFLoader`, `Docx2txtLoader`, `TextLoader`, recursive character splitting                 |
 
 ## Project Structure
 
@@ -142,10 +142,9 @@ python -m app.main
 
 ## Configuration
 
-| Variable | Description |
-|---|---|
+| Variable         | Description                                                                        |
+| ---------------- | ---------------------------------------------------------------------------------- |
 | `GOOGLE_API_KEY` | Google AI Studio API key used for the chat model, embeddings, and title generation |
-| `DATABASE_URL` | PostgreSQL connection URL used by SQLAlchemy |
-
+| `DATABASE_URL`   | PostgreSQL connection URL used by SQLAlchemy                                       |
 
 It requires a working `.env`, database tables created, and network access to the Gemini API.
